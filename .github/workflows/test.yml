@@ -1,0 +1,22 @@
+name: Migration example
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  installed-skill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test the installed wheel outside the source tree
+        run: |
+          python -m pip install .
+          python -m pip check
+          cp -r tests examples "$RUNNER_TEMP/"
+          cd "$RUNNER_TEMP"
+          python -m unittest discover -s tests -v
+          python examples/try_it.py "What is the scrap rate for Line 2 today?"

@@ -1,0 +1,8 @@
+Thalovant SkillKit • Scrap rate example
+Copyright 2026 Thalovant contributors
+
+The English kpi.scrap_rate.intent comes from the AVAROS project,
+https://github.com/RaptorBlingx/AVAROS/tree/32ec489fdf0801250e69429e5a22f88fa91b4dc6/skill
+under Apache-2.0. Thalovant added two explicit time-window patterns.
+The Python example, sample values and narrow entity lists are illustrative.
+This is an independent example. No AVAROS endorsement is implied.

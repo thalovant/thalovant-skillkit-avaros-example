@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thalovant-skill-scrap-rate"
+version = "0.1.0"
+description = "Port an AVAROS scrap-rate intent to Thalovant SkillKit with synthetic line data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["thalovant-skillkit>=0.43.1,<0.45"]
+
+[project.entry-points."opm.skill"]
+"thalovant-skill-scrap-rate.thalovant" = "thalovant_skill_scrap_rate:ScrapRateSkill"
+
+[tool.setuptools.packages.find]
+include = ["thalovant_skill_scrap_rate*"]
+
+[tool.setuptools.package-data]
+thalovant_skill_scrap_rate = ["locale/en-us/*.entity", "locale/en-us/*.intent"]
